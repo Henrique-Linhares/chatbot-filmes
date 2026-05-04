@@ -2,84 +2,82 @@
 #### If you want to learn more, please see the docs: https://rasa.com/docs/rasa/testing-your-assistant
 
 stories:
-- story: happy path 1
+- story: fluxo feliz - recomendação de comédia
   steps:
   - user: |
-      hello there!
-    intent: greet
-  - action: utter_greet
+      oi
+    intent: cumprimentar
+  - action: utter_cumprimentar
   - user: |
-      amazing
-    intent: mood_great
-  - action: utter_happy
+      gosto de comédia
+    intent: informar_genero
+  - action: action_recomendar_filme
+  - user: |
+      obrigado
+    intent: agradecer
+  - action: utter_agradecer
+  - user: |
+      tchau
+    intent: despedir
+  - action: utter_despedir
 
-- story: happy path 2
+- story: fluxo com pedido de ajuda
   steps:
   - user: |
-      hello there!
-    intent: greet
-  - action: utter_greet
+      olá
+    intent: cumprimentar
+  - action: utter_cumprimentar
   - user: |
-      amazing
-    intent: mood_great
-  - action: utter_happy
+      como funciona?
+    intent: pedir_ajuda
+  - action: utter_ajuda
   - user: |
-      bye-bye!
-    intent: goodbye
-  - action: utter_goodbye
+      quero ver um filme de ação
+    intent: informar_genero
+  - action: action_recomendar_filme
+  - user: |
+      valeu
+    intent: agradecer
+  - action: utter_agradecer
 
-- story: sad path 1
+- story: fluxo com negação
   steps:
   - user: |
-      hello
-    intent: greet
-  - action: utter_greet
+      bom dia
+    intent: cumprimentar
+  - action: utter_cumprimentar
   - user: |
-      not good
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
+      prefiro drama
+    intent: informar_genero
+  - action: action_recomendar_filme
   - user: |
-      yes
-    intent: affirm
-  - action: utter_happy
+      não quero
+    intent: negar
+  - action: utter_negar
+  - user: |
+      me indica um filme de suspense
+    intent: informar_genero
+  - action: action_recomendar_filme
 
-- story: sad path 2
+- story: fluxo pedindo recomendação
   steps:
   - user: |
-      hello
-    intent: greet
-  - action: utter_greet
+      boa tarde
+    intent: cumprimentar
+  - action: utter_cumprimentar
   - user: |
-      not good
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
+      me recomenda um filme
+    intent: pedir_recomendacao
+  - action: utter_pedir_recomendacao
   - user: |
-      not really
-    intent: deny
-  - action: utter_goodbye
-
-- story: sad path 3
-  steps:
-  - user: |
-      hi
-    intent: greet
-  - action: utter_greet
-  - user: |
-      very terrible
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      no
-    intent: deny
-  - action: utter_goodbye
+      quero ver um filme de terror
+    intent: informar_genero
+  - action: action_recomendar_filme
 
 - story: say goodbye
   steps:
   - user: |
-      bye-bye!
+      bye bye
     intent: goodbye
   - action: utter_goodbye
 

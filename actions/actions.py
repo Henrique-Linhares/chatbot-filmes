@@ -14,6 +14,10 @@ class ActionRecomendarFilme(Action):
         
         genero = tracker.get_slot("genero")
         
+        if not genero:
+            dispatcher.utter_message(text="Não entendi o gênero. Pode repetir?")
+            return []
+        
         filmes = self.obter_recomendacoes(genero)
         
         if filmes:

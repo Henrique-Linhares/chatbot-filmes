@@ -10,6 +10,8 @@ intents:
   - pedir_ajuda
   - pedir_recomendacao
   - informar_genero_nao_listado
+  - goodbye
+  - bot_challenge
 
 entities:
   - genero
@@ -33,23 +35,22 @@ responses:
 
   utter_genero_nao_listado:
   - text: "Desculpe, ainda não tenho recomendações para o gênero {genero}. Mas
-      posso recomendar outros gêneros como: Ação, Comédia, Drama, Suspense, terror,
+      posso recomendar outros gêneros como: Ação, Comédia, Drama, Suspense, Terror,
       Romance e Ficção Científica."
 
-utter_despedir:
+  utter_despedir:
+  - text: "Até logo! Se precisar de mais recomendações, é só chamar."
+
   utter_negar:
   - text: "Tudo bem. Posso te recomendar outro gênero?"
 
   utter_agradecer:
   - text: "De nada! Espero que goste do filme."
 
-  
-  - text: "Até logo! Se precisar de mais recomendações, é só chamar."
-
   utter_ajuda:
   - text: "Para te recomendar um filme, preciso saber qual gênero você prefere.
       Você pode me dizer algo como 'gosto de comédia' ou 'quero ver um filme de ação'"
-  
+
   utter_afirmar:
   - text: "Ótimo! Qual gênero você prefere?"
 
@@ -59,8 +60,14 @@ utter_despedir:
   utter_pedir_recomendacao:
   - text: "Claro! Qual gênero de filme você prefere?"
 
-  actions:
-    - action_recomendar_filme
+  utter_goodbye:
+  - text: "Tchau! Até a próxima!"
+
+  utter_iamabot:
+  - text: "Eu sou um bot, seu assistente de recomendação de filmes."
+
+actions:
+  - action_recomendar_filme
 
 session_config:
   session_expiration_time: 60

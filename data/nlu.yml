@@ -21,13 +21,13 @@ nlu:
 
 - intent: informar_genero
   examples: |
-    - gosto de [comédia] {genero}
-    - quero ver um filme de [ação] (genero)
-    - prefiro [drama] (genero)
-    - me indica um filme de [suspense] (genero)
-    - quero ver um filme de [terror] (genero)
-    - me indica um filme de [romance] (genero)
-    - me indica um filme de [ficção científica] (genero)
+    - gosto de [comédia]{"entity": "genero"}
+    - quero ver um filme de [ação]{"entity": "genero"}
+    - prefiro [drama]{"entity": "genero"}
+    - me indica um filme de [suspense]{"entity": "genero"}
+    - quero ver um filme de [terror]{"entity": "genero"}
+    - me indica um filme de [romance]{"entity": "genero"}
+    - me indica um filme de [ficção científica]{"entity": "genero"}
 
 - intent: negar
   examples: |
@@ -66,7 +66,22 @@ nlu:
 
 - intent: informar_genero_nao_listado
   examples: |
-    - quero ver um filme de [documentário] (genero)
-    - prefiro [musical] (genero)
-    - me indica um filme de [animação] (genero)
-    - quero ver um filme de [gospel] (genero)
+    - quero ver um filme de [documentário]{"entity": "genero"}
+    - prefiro [musical]{"entity": "genero"}
+    - me indica um filme de [animação]{"entity": "genero"}
+    - quero ver um filme de [gospel]{"entity": "genero"}
+
+- intent: goodbye
+  examples: |
+    - goodbye
+    - bye
+    - bye bye
+    - see you
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - am I talking to a bot?
+    - are you a human?
+    - você é um robô?
+    - você é um bot?
